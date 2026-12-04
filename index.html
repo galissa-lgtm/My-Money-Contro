@@ -1,267 +1,179 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f2e9">
 <title>My Money Control</title>
 <style>
-:root{--bg:#f6f3eb;--card:#fffdf8;--green:#718675;--dark:#34483b;--beige:#e9e2d4;--text:#343b35;--red:#b76558}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-header{background:var(--dark);color:white;padding:24px 18px;border-radius:0 0 24px 24px}
-header h1{margin:0;font-size:25px}
-header p{margin:7px 0 0;color:#e0e8df;font-size:13px}
-main{max-width:850px;margin:auto;padding:16px}
-.card{background:var(--card);padding:17px;border-radius:17px;margin-bottom:14px;box-shadow:0 3px 12px #34483b0d}
-h2{font-size:17px;margin:0 0 14px;color:var(--dark)}
-h3{font-size:14px;margin:12px 0 7px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:#edf0e9;padding:14px;border-radius:13px}
-.stat small{display:block;color:#637365;font-size:12px}
-.stat strong{display:block;font-size:21px;margin-top:7px;color:var(--dark)}
-input,select,button{font:inherit}
-input,select{width:100%;padding:12px;border:1px solid #deded3;border-radius:10px;background:white;margin:5px 0 10px;color:var(--text)}
-button{border:0;border-radius:10px;padding:12px 15px;background:var(--green);color:white;font-weight:600;cursor:pointer}
-button.secondary{background:var(--beige);color:var(--dark)}
-button.danger{background:#f4e5e1;color:#994b40}
-button.small{padding:7px 10px;font-size:12px}
-.row{display:flex;gap:8px;align-items:center;justify-content:space-between}
-.row>*{min-width:0}
-form button{width:100%}
-.tabs{display:flex;gap:7px;overflow-x:auto;padding:4px 0 13px}
-.tabs button{white-space:nowrap;padding:10px 13px}
-.tabs button.active{background:var(--dark)}
-.section{display:none}
-.section.active{display:block}
-.item{padding:12px 0;border-bottom:1px solid #eee9df}
-.item:last-child{border:0}
-.muted{font-size:12px;color:#7b817a}
-.amount{font-weight:bold;color:var(--dark)}
-.negative{color:var(--red)}
-.progress{height:8px;background:#e9e7df;border-radius:9px;overflow:hidden;margin:8px 0}
-.progress span{display:block;height:100%;background:var(--green)}
-.pill{font-size:11px;background:#edf0e9;padding:5px 8px;border-radius:20px}
-.empty{text-align:center;color:#85877f;padding:18px;font-size:13px}
-footer{text-align:center;color:#85877f;font-size:11px;padding:20px}
-@media(max-width:420px){.stat strong{font-size:18px}.grid{gap:8px}}
+:root{--bg:#f5f2e9;--paper:#fffdf8;--ink:#26352d;--muted:#758078;--green:#557765;--green2:#e4eee6;--line:#e7e3d9;--gold:#c69b50;--red:#a65349;--redbg:#f7e9e5;--shadow:0 8px 26px rgba(44,57,47,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:13px;padding:11px 15px;font-weight:650}
+.app{max-width:760px;margin:auto;padding:18px 15px 90px}
+header{display:flex;justify-content:space-between;align-items:center;margin:5px 0 18px}
+.brand{font-size:21px;font-weight:800;letter-spacing:-.6px}.brand span{color:var(--green)}
+.month{font-size:12px;color:var(--muted);background:#ebe8de;padding:8px 11px;border-radius:20px}
+.hero{background:var(--green);color:white;border-radius:23px;padding:21px;box-shadow:var(--shadow)}
+.eyebrow{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;opacity:.8;font-weight:700}
+.hero-amount{font-size:38px;font-weight:800;letter-spacing:-1.5px;margin:4px 0}
+.hero-sub{font-size:12px;opacity:.82}.hero-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:19px;padding-top:15px;border-top:1px solid #ffffff35}
+.hero-grid small{display:block;font-size:10px;opacity:.75}.hero-grid strong{font-size:15px}
+.actions{display:flex;gap:9px;margin:14px 0 19px}.primary{background:var(--green);color:white}.soft{background:var(--green2);color:var(--green)}.plain{background:#eeece5;color:var(--ink)}.danger{background:var(--redbg);color:var(--red)}
+.actions button{flex:1}
+.tabs{display:flex;gap:6px;overflow:auto;padding:4px 0 12px;scrollbar-width:none}.tabs button{white-space:nowrap;background:transparent;color:var(--muted);padding:9px 12px}.tabs button.active{background:var(--paper);color:var(--green);box-shadow:var(--shadow)}
+.panel{display:none}.panel.active{display:block}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:13px 0 10px}.section-head h2{font-size:17px;margin:0}.muted{color:var(--muted);font-size:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:10px;box-shadow:var(--shadow)}
+.summary-row{display:flex;justify-content:space-between;gap:12px;align-items:center}.summary-row strong{font-size:15px}.money{font-weight:750;font-variant-numeric:tabular-nums}
+.progress{height:7px;background:#eeece5;border-radius:9px;overflow:hidden;margin:10px 0 6px}.progress span{display:block;height:100%;background:var(--green);border-radius:9px}.progress.over span{background:var(--red)}
+.pill{font-size:10px;padding:4px 8px;border-radius:20px;background:var(--green2);color:var(--green);font-weight:700}.pill.warn{background:#f5eddb;color:#8b6a2e}.pill.bad{background:var(--redbg);color:var(--red)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mini{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:13px}.mini small{display:block;color:var(--muted);font-size:11px}.mini strong{font-size:19px}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fffefa;color:var(--ink);outline:none}input:focus,select:focus{border-color:var(--green)}
+.field{margin:10px 0}.field label{display:block;font-size:12px;color:var(--muted);font-weight:650;margin-bottom:5px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.full{grid-column:1/-1}
+.item{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.item:last-child{border-bottom:0}.item-main{flex:1;min-width:0}.item-main strong{display:block;font-size:14px}.item-main small{color:var(--muted);font-size:11px}.item-actions{display:flex;gap:5px}.iconbtn{background:#f0eee7;padding:7px 9px;border-radius:10px;color:var(--ink)}
+.empty{text-align:center;padding:25px 10px;color:var(--muted);font-size:13px}
+.modal{position:fixed;inset:0;background:#17231dcc;display:none;align-items:flex-end;justify-content:center;padding:12px;z-index:5}.modal.open{display:flex}.sheet{width:min(100%,560px);max-height:90vh;overflow:auto;background:var(--paper);border-radius:22px;padding:19px}.sheet h2{margin:0 0 12px;font-size:19px}.sheet-foot{display:flex;gap:8px;margin-top:15px}.sheet-foot button{flex:1}
+.note{background:#f5efdf;color:#715d35;border-radius:13px;padding:12px;font-size:12px;margin:10px 0}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fffdf8ed;backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:9px 15px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:3}.bottom span{font-size:11px;color:var(--muted)}
+@media(min-width:600px){.app{padding-top:25px}.modal{align-items:center}.grid2{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
-<header>
-<h1>My Money Control 🌿</h1>
-<p>Give every euro a purpose.</p>
-</header>
-<main>
-<div class="tabs">
-<button class="active" onclick="show('home',this)">Home</button>
-<button onclick="show('budget',this)">Budget</button>
-<button onclick="show('transactions',this)">Expenses</button>
-<button onclick="show('wishlist',this)">Wishlist</button>
-<button onclick="show('savings',this)">Savings</button>
-<button onclick="show('settings',this)">Settings</button>
-</div>
-
-<section id="home" class="section active">
-<div class="card">
-<h2>Monthly overview</h2>
-<div class="grid">
-<div class="stat"><small>Money received</small><strong id="incomeTotal">€0.00</strong></div>
-<div class="stat"><small>Money spent</small><strong id="spentTotal">€0.00</strong></div>
-<div class="stat"><small>Budget remaining</small><strong id="remaining">€0.00</strong></div>
-<div class="stat"><small>Safe to spend</small><strong id="safe">€0.00</strong></div>
-</div>
-<p class="muted">Safe to spend = money received minus expenses and money reserved in your envelopes.</p>
-</div>
-<div class="card">
-<h2>Add money received</h2>
-<form id="incomeForm">
-<label class="muted">Amount (€)</label>
-<input id="incomeAmount" type="number" min="0.01" step="0.01" placeholder="e.g. 2500" required>
-<label class="muted">Source</label>
-<input id="incomeSource" placeholder="Salary, benefits, other..." required>
-<button>Add income</button>
-</form>
-</div>
-<div class="card">
-<h2>Your budget envelopes</h2>
-<div id="homeEnvelopes"></div>
-</div>
-<div class="card">
-<h2>Recent activity</h2>
-<div id="recent"></div>
-</div>
+<div class="app">
+<header><div class="brand">my <span>money</span> control</div><div class="month" id="monthLabel"></div></header>
+<section class="hero">
+ <div class="eyebrow">Safe to spend · this month</div>
+ <div class="hero-amount" id="safeSpend">€0.00</div>
+ <div class="hero-sub" id="heroHint">Set your income and plan your envelopes to get started.</div>
+ <div class="hero-grid">
+  <div><small>Money received</small><strong id="incomeTotal">€0</strong></div>
+  <div><small>Budget allocated</small><strong id="allocatedTotal">€0</strong></div>
+  <div><small>Spent so far</small><strong id="spentTotal">€0</strong></div>
+ </div>
 </section>
-
-<section id="budget" class="section">
-<div class="card">
-<h2>Create a budget envelope</h2>
-<form id="envelopeForm">
-<input id="envName" placeholder="Category e.g. Groceries" required>
-<input id="envAmount" type="number" min="0" step="0.01" placeholder="Monthly planned amount (€)" required>
-<button>Create envelope</button>
-</form>
-</div>
-<div class="card"><h2>Manage envelopes</h2><div id="envelopes"></div></div>
+<div class="actions"><button class="primary" onclick="openModal('expense')">＋ Add spending</button><button class="soft" onclick="openModal('income')">＋ Add income</button></div>
+<nav class="tabs">
+ <button class="active" data-tab="overview">Overview</button><button data-tab="envelopes">Envelopes</button><button data-tab="shopping">Shopping list</button><button data-tab="savings">Savings</button><button data-tab="history">History</button><button data-tab="settings">Setup</button>
+</nav>
+<section class="panel active" id="overview">
+ <div class="section-head"><h2>This month's plan</h2><span class="muted" id="budgetStatus">Not set up yet</span></div>
+ <div class="grid2">
+  <div class="mini"><small>Available after plan</small><strong id="unallocated">€0</strong></div>
+  <div class="mini"><small>Shopping wishlist</small><strong id="wishlistTotal">€0</strong></div>
+  <div class="mini"><small>Saved this month</small><strong id="savedTotal">€0</strong></div>
+  <div class="mini"><small>Transactions</small><strong id="transactionCount">0</strong></div>
+ </div>
+ <div class="section-head"><h2>Envelope check</h2><button class="soft" onclick="switchTab('envelopes')">View all</button></div>
+ <div id="overviewEnvelopes"></div>
+ <div class="note">A wishlist item is not permission to spend. First check its priority and whether its envelope has enough money.</div>
 </section>
-
-<section id="transactions" class="section">
-<div class="card">
-<h2>Record an expense</h2>
-<form id="expenseForm">
-<label class="muted">What did you buy?</label>
-<input id="expenseName" placeholder="e.g. Supermarket shopping" required>
-<label class="muted">Amount (€)</label>
-<input id="expenseAmount" type="number" min="0.01" step="0.01" placeholder="Amount" required>
-<label class="muted">Category</label>
-<select id="expenseCategory" required></select>
-<label class="muted">Date</label>
-<input id="expenseDate" type="date" required>
-<button>Save expense</button>
-</form>
-</div>
-<div class="card"><h2>Transaction history</h2><div id="history"></div></div>
+<section class="panel" id="envelopes">
+ <div class="section-head"><h2>Your money envelopes</h2><button class="primary" onclick="openModal('envelope')">＋ Add</button></div>
+ <p class="muted">Give every euro a job. Spending in one envelope must not silently reduce another.</p>
+ <div id="envelopeList"></div>
 </section>
-
-<section id="wishlist" class="section">
-<div class="card">
-<h2>Shopping wishlist 🛍️</h2>
-<p class="muted">Adding an item here does NOT spend your money. Plan first, buy when ready.</p>
-<form id="wishForm">
-<input id="wishName" placeholder="What do you need?" required>
-<input id="wishPrice" type="number" min="0" step="0.01" placeholder="Estimated price (€)" required>
-<select id="wishPriority"><option>High priority</option><option>Medium priority</option><option>Low priority</option></select>
-<input id="wishDate" type="date">
-<button>Add to wishlist</button>
-</form>
-</div>
-<div class="card"><h2>Things to buy</h2><div id="wishes"></div></div>
+<section class="panel" id="shopping">
+ <div class="section-head"><h2>My shopping list</h2><button class="primary" onclick="openModal('wish')">＋ Add item</button></div>
+ <div class="note">Put new ideas here first. Choose a priority; decide later when the money is available.</div>
+ <div class="tabs" style="padding-top:0"><button class="active" data-filter="all">All</button><button data-filter="needed">Needed soon</button><button data-filter="waiting">Waiting</button><button data-filter="bought">Bought</button></div>
+ <div id="wishList"></div>
 </section>
-
-<section id="savings" class="section">
-<div class="card">
-<h2>Create a savings goal</h2>
-<form id="goalForm">
-<input id="goalName" placeholder="e.g. New laptop" required>
-<input id="goalTarget" type="number" min="0.01" step="0.01" placeholder="Target amount (€)" required>
-<button>Create goal</button>
-</form>
-</div>
-<div class="card"><h2>Your savings goals</h2><div id="goals"></div></div>
+<section class="panel" id="savings">
+ <div class="section-head"><h2>Future purchases & savings</h2><button class="primary" onclick="openModal('goal')">＋ Goal</button></div>
+ <p class="muted">Break a big purchase into small monthly steps.</p><div id="goalList"></div>
 </section>
-
-<section id="settings" class="section">
-<div class="card">
-<h2>Settings & backup</h2>
-<p class="muted">Your information is saved in this browser on this device.</p>
-<button class="secondary" onclick="exportData()">Download backup</button>
-<br><br>
-<label class="muted">Restore a backup</label>
-<input type="file" id="importFile" accept=".json">
-<button class="secondary" onclick="importData()">Restore backup</button>
-<br><br>
-<button class="danger" onclick="resetData()">Reset all app data</button>
-</div>
+<section class="panel" id="history">
+ <div class="section-head"><h2>Money activity</h2><span class="muted">Latest first</span></div><div id="historyList"></div>
 </section>
-<footer>My Money Control · Your money, your plan 🌿</footer>
-</main>
-
+<section class="panel" id="settings">
+ <div class="section-head"><h2>Monthly setup</h2></div>
+ <div class="card">
+  <div class="field"><label>Monthly income expected (€)</label><input id="expectedIncome" type="number" min="0" step=".01" placeholder="e.g. 2500"></div>
+  <button class="primary" onclick="saveExpectedIncome()">Save monthly income</button>
+ </div>
+ <div class="section-head"><h2>Start with suggested envelopes</h2></div>
+ <div class="card"><p class="muted">These are editable suggestions, not fixed advice. Add your own amounts based on your real bills and income.</p><div id="setupSuggestions"></div><button class="soft" onclick="addSuggested()">＋ Add missing suggestions</button></div>
+ <div class="section-head"><h2>Data & safety</h2></div>
+ <div class="card"><p class="muted">Your entries are saved in this browser on this device. They are not automatically synced to another phone or browser. Export a backup regularly.</p><div class="actions"><button class="soft" onclick="exportData()">Export backup</button><button class="plain" onclick="document.getElementById('importFile').click()">Import backup</button></div><input id="importFile" type="file" accept="application/json" style="display:none" onchange="importData(event)"><button class="danger" onclick="resetData()">Reset all app data</button></div>
+</section>
+</div>
+<div class="bottom"><span>Plan first · record every purchase · protect what's left</span></div>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet"><h2 id="modalTitle">Add</h2><div id="modalBody"></div><div class="sheet-foot"><button class="plain" onclick="closeModal()">Cancel</button><button class="primary" id="modalSave">Save</button></div></div></div>
 <script>
 const KEY='myMoneyControl_v1';
-const defaults=()=>({
-income:[],expenses:[],
-envelopes:[
-{name:'Rent',planned:0},
-{name:'Bills',planned:0},
-{name:'Groceries',planned:600},
-{name:'Cleaning',planned:100},
-{name:'Breakfast & snacks',planned:100},
-{name:"Children's needs",planned:0},
-{name:'Transport',planned:0},
-{name:'Personal spending',planned:0},
-{name:'Emergency buffer',planned:0}
-],
-wishes:[],goals:[]
-});
-let data;
-try{data=JSON.parse(localStorage.getItem(KEY))||defaults()}catch(e){data=defaults()}
+const suggested=['Rent','Bills & utilities','Groceries','Cleaning products','Breakfast & snacks',"Children's needs",'Transport','Personal spending','Emergency buffer'];
+let data=load();
+let activeFilter='all', modalType='';
+function blank(){return {month:new Date().toISOString().slice(0,7),expectedIncome:0,incomes:[],envelopes:[],transactions:[],wishes:[],goals:[]}}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){return blank()}}
 function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
 function euro(n){return new Intl.NumberFormat('en-BE',{style:'currency',currency:'EUR'}).format(Number(n)||0)}
-function total(arr){return arr.reduce((s,x)=>s+Number(x.amount||0),0)}
-function spentFor(name){return total(data.expenses.filter(x=>x.category===name))}
-function allocated(){return data.envelopes.reduce((s,x)=>s+Number(x.planned||0),0)}
-function income(){return total(data.income)}
-function spent(){return total(data.expenses)}
-function safe(){return income()-spent()-Math.max(0,allocated()-spent())}
-function show(id,btn){
-document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));
-btn.classList.add('active');
-}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function sum(a,fn){return a.reduce((s,x)=>s+fn(x),0)}
+function totalIncome(){return sum(data.incomes,x=>+x.amount)}
+function totalAllocated(){return sum(data.envelopes,x=>+x.budget)}
+function totalSpent(envId){return sum(data.transactions.filter(x=>x.type==='expense'&&(!envId||x.envelopeId===envId)),x=>+x.amount)}
+function balance(e){return +e.budget-totalSpent(e.id)}
+function safeSpend(){return totalIncome()-totalSpent()-sum(data.envelopes,x=>Math.max(0,+x.budget-totalSpent(x.id)))}
+function switchTab(tab){document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===tab));document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{activeFilter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));renderWishes()});
 function render(){
-document.getElementById('incomeTotal').textContent=euro(income());
-document.getElementById('spentTotal').textContent=euro(spent());
-document.getElementById('remaining').textContent=euro(income()-spent());
-document.getElementById('safe').textContent=euro(safe());
-const envHTML=data.envelopes.map((e,i)=>{
-let used=spentFor(e.name),left=Number(e.planned)-used;
-let pct=e.planned>0?Math.min(100,used/e.planned*100):0;
-return `<div class="item"><div class="row"><strong>${esc(e.name)}</strong><span class="amount">${euro(left)} left</span></div><div class="progress"><span style="width:${pct}%"></span></div><div class="row muted"><span>Spent ${euro(used)}</span><span>Plan ${euro(e.planned)}</span></div><div class="row" style="margin-top:7px"><span></span><button class="danger small" onclick="deleteEnvelope(${i})">Delete</button></div></div>`
-}).join('')||'<div class="empty">No envelopes yet.</div>';
-document.getElementById('envelopes').innerHTML=envHTML;
-document.getElementById('homeEnvelopes').innerHTML=envHTML;
-let opts=data.envelopes.map(e=>`<option value="${esc(e.name)}">${esc(e.name)}</option>`).join('');
-document.getElementById('expenseCategory').innerHTML=opts||'<option value="">Create an envelope first</option>';
-let all=[...data.income.map(x=>({...x,type:'Income'})),...data.expenses.map(x=>({...x,type:'Expense'}))].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
-let hist=all.map(x=>`<div class="item row"><div><strong>${esc(x.name||x.source)}</strong><div class="muted">${esc(x.date||'')} · ${x.type}${x.category?' · '+esc(x.category):''}</div></div><strong class="${x.type==='Expense'?'negative':''}">${x.type==='Expense'?'-':'+'}${euro(x.amount)}</strong></div>`).join('')||'<div class="empty">No transactions yet.</div>';
-document.getElementById('history').innerHTML=hist;
-document.getElementById('recent').innerHTML=all.slice(0,4).map(x=>`<div class="item row"><span>${esc(x.name||x.source)} <span class="muted">${x.type}</span></span><strong>${x.type==='Expense'?'-':'+'}${euro(x.amount)}</strong></div>`).join('')||'<div class="empty">Your activity will appear here.</div>';
-document.getElementById('wishes').innerHTML=data.wishes.map((w,i)=>`<div class="item"><div class="row"><strong>${esc(w.name)}</strong><strong>${euro(w.price)}</strong></div><div class="muted">${esc(w.priority)} · ${esc(w.date||'No date')} · ${w.bought?'Bought':'Waiting'}</div><div class="row" style="margin-top:8px"><button class="small secondary" onclick="buyWish(${i})">${w.bought?'Bought ✓':'Mark as bought'}</button><button class="small danger" onclick="deleteWish(${i})">Delete</button></div></div>`).join('')||'<div class="empty">Your wishlist is empty.</div>';
-document.getElementById('goals').innerHTML=data.goals.map((g,i)=>`<div class="item"><div class="row"><strong>${esc(g.name)}</strong><strong>${euro(g.saved)} / ${euro(g.target)}</strong></div><div class="progress"><span style="width:${Math.min(100,g.saved/g.target*100)}%"></span></div><form onsubmit="addSaving(event,${i})"><input type="number" min="0.01" step="0.01" name="amount" placeholder="Add savings (€)" required><button class="small">Add savings</button></form><button class="small danger" onclick="deleteGoal(${i})">Delete goal</button></div>`).join('')||'<div class="empty">No savings goals yet.</div>';
+ document.getElementById('monthLabel').textContent=new Date(data.month+'-02').toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+ let income=totalIncome(),spent=totalSpent(),allocated=totalAllocated(),remaining=income-spent;
+ let unspentAllocated=sum(data.envelopes,x=>Math.max(0,balance(x)));
+ let safe=remaining-unspentAllocated;
+ document.getElementById('safeSpend').textContent=euro(Math.max(0,safe));
+ document.getElementById('heroHint').textContent=income===0?'Add the money you have received to begin.':safe<0?'Your plan is overcommitted or spending is above plan.':`You have ${euro(safe)} not yet assigned to an envelope.`;
+ document.getElementById('incomeTotal').textContent=euro(income);document.getElementById('allocatedTotal').textContent=euro(allocated);document.getElementById('spentTotal').textContent=euro(spent);
+ document.getElementById('unallocated').textContent=euro(income-allocated);document.getElementById('wishlistTotal').textContent=euro(sum(data.wishes.filter(x=>x.status!=='bought'),x=>+x.price));
+ document.getElementById('savedTotal').textContent=euro(sum(data.goals,x=>+x.saved));document.getElementById('transactionCount').textContent=data.transactions.length;
+ document.getElementById('budgetStatus').textContent=income?`${euro(allocated)} assigned`:'Add income';
+ document.getElementById('expectedIncome').value=data.expectedIncome||'';
+ renderEnvelopes();renderWishes();renderGoals();renderHistory();renderSuggestions();
 }
+function renderEnvelopes(){
+ const html=data.envelopes.map(e=>{let s=totalSpent(e.id),b=balance(e),pct=e.budget?Math.min(100,s/e.budget*100):0;return `<div class="card"><div class="summary-row"><strong>${esc(e.name)}</strong><span class="money">${euro(b)} left</span></div><div class="muted">${euro(s)} spent of ${euro(e.budget)}</div><div class="progress ${b<0?'over':''}"><span style="width:${pct}%"></span></div><div class="summary-row"><span class="muted">${pct.toFixed(0)}% used</span><div class="item-actions"><button class="iconbtn" onclick="editEnvelope('${e.id}')">Edit</button><button class="iconbtn" onclick="deleteEnvelope('${e.id}')">Delete</button></div></div></div>`}).join('');
+ document.getElementById('envelopeList').innerHTML=html||'<div class="card empty">No envelopes yet. Add one or use the suggested categories in Setup.</div>';
+ document.getElementById('overviewEnvelopes').innerHTML=data.envelopes.slice(0,4).map(e=>`<div class="card"><div class="summary-row"><strong>${esc(e.name)}</strong><span class="money">${euro(balance(e))}</span></div><div class="progress ${balance(e)<0?'over':''}"><span style="width:${Math.min(100,Math.max(0,totalSpent(e.id)/Math.max(1,e.budget)*100))}%"></span></div><div class="muted">${euro(totalSpent(e.id))} spent · ${euro(e.budget)} planned</div></div>`).join('')||'<div class="card empty">Your envelopes will appear here.</div>';
+}
+function renderWishes(){
+ let items=data.wishes.filter(x=>activeFilter==='all'||(activeFilter==='needed'&&x.priority==='High'&&x.status!=='bought')||(activeFilter==='waiting'&&x.status==='waiting')||(activeFilter==='bought'&&x.status==='bought'));
+ document.getElementById('wishList').innerHTML=items.map(w=>`<div class="card"><div class="summary-row"><div class="item-main"><strong>${esc(w.name)}</strong><small>${esc(w.category||'Uncategorised')} · ${w.priority} priority · ${w.status}</small></div><strong class="money">${euro(w.price)}</strong></div><div class="item-actions" style="margin-top:10px"><button class="soft" onclick="buyWish('${w.id}')">Mark bought</button><button class="iconbtn" onclick="editWish('${w.id}')">Edit</button><button class="iconbtn" onclick="deleteWish('${w.id}')">×</button></div></div>`).join('')||'<div class="card empty">Nothing in this list yet. Add the things you want to buy; you can decide later.</div>';
+}
+function renderGoals(){document.getElementById('goalList').innerHTML=data.goals.map(g=>{let p=g.target?Math.min(100,g.saved/g.target*100):0;return `<div class="card"><div class="summary-row"><strong>${esc(g.name)}</strong><span class="money">${euro(g.saved)} / ${euro(g.target)}</span></div><div class="progress"><span style="width:${p}%"></span></div><div class="summary-row"><small class="muted">${p.toFixed(0)}% saved</small><button class="soft" onclick="contribute('${g.id}')">＋ Add savings</button></div></div>`}).join('')||'<div class="card empty">Create a savings goal for a bigger purchase or emergency fund.</div>'}
+function renderHistory(){let rows=[...data.incomes.map(x=>({...x,type:'income'})),...data.transactions].sort((a,b)=>b.date.localeCompare(a.date));document.getElementById('historyList').innerHTML=rows.map(x=>`<div class="item"><div class="item-main"><strong>${esc(x.note|| (x.type==='income'?'Money received':'Purchase'))}</strong><small>${x.date} · ${x.type==='income'?'Income':esc((data.envelopes.find(e=>e.id===x.envelopeId)||{}).name||'No envelope')}</small></div><strong class="money" style="color:${x.type==='income'?'var(--green)':'var(--red)'}">${x.type==='income'?'+':'−'}${euro(x.amount)}</strong></div>`).join('')||'<div class="card empty">Your income and spending entries will show here.</div>'}
+function renderSuggestions(){document.getElementById('setupSuggestions').innerHTML=suggested.map(n=>`<div class="item"><div class="item-main"><strong>${n}</strong></div><span class="pill">${data.envelopes.some(e=>e.name.toLowerCase()===n.toLowerCase())?'Added':'Not added'}</span></div>`).join('')}
+function openModal(type,obj=null){modalType=type;let title='',body='';
+if(type==='income'){title='Record money received';body=`<div class="field"><label>Amount (€)</label><input id="fAmount" type="number" min=".01" step=".01" placeholder="0.00"></div><div class="field"><label>Source / note</label><input id="fNote" placeholder="e.g. Salary, family allowance"></div><div class="field"><label>Date</label><input id="fDate" type="date" value="${today()}"></div>`}
+if(type==='expense'){title='Record a purchase';body=`<div class="field"><label>What did you buy?</label><input id="fNote" placeholder="e.g. groceries"></div><div class="formgrid"><div class="field"><label>Amount (€)</label><input id="fAmount" type="number" min=".01" step=".01" placeholder="0.00"></div><div class="field"><label>Date</label><input id="fDate" type="date" value="${today()}"></div><div class="field full"><label>Take money from</label><select id="fEnvelope">${data.envelopes.map(e=>`<option value="${e.id}">${esc(e.name)} — ${euro(balance(e))} left</option>`).join('')}</select></div></div>${data.envelopes.length?'':'<div class="note">Create an envelope first in the Envelopes tab, or record this purchase without one in a future update.</div>'}`}
+if(type==='envelope'){title=obj?'Edit envelope':'New envelope';body=`<div class="field"><label>Envelope name</label><input id="fName" value="${obj?esc(obj.name):''}" placeholder="e.g. Groceries"></div><div class="field"><label>Monthly amount (€)</label><input id="fAmount" type="number" min="0" step=".01" value="${obj?obj.budget:''}" placeholder="0.00"></div>`}
+if(type==='wish'){title='Add to shopping list';body=`<div class="field"><label>What do you want to buy?</label><input id="fName" placeholder="Item name"></div><div class="formgrid"><div class="field"><label>Estimated price (€)</label><input id="fAmount" type="number" min="0" step=".01" placeholder="0.00"></div><div class="field"><label>Priority</label><select id="fPriority"><option>High</option><option selected>Medium</option><option>Low</option></select></div><div class="field full"><label>Category</label><input id="fCategory" placeholder="e.g. Children's needs"></div></div>`}
+if(type==='goal'){title='New savings goal';body=`<div class="field"><label>What are you saving for?</label><input id="fName" placeholder="e.g. School shoes"></div><div class="field"><label>Target amount (€)</label><input id="fAmount" type="number" min=".01" step=".01" placeholder="0.00"></div>`}
+document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=body;document.getElementById('modalSave').onclick=()=>saveModal(obj);document.getElementById('modal').classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+function val(id){return document.getElementById(id)?.value??''}
+function saveModal(obj){let amount=Number(val('fAmount'))||0;
+if(modalType==='income'){if(amount<=0)return alert('Enter an amount above zero.');data.incomes.push({id:id(),amount,note:val('fNote'),date:val('fDate')||today()})}
+if(modalType==='expense'){if(amount<=0)return alert('Enter an amount above zero.');if(!data.envelopes.length)return alert('Please create an envelope first.');data.transactions.push({id:id(),type:'expense',amount,note:val('fNote'),date:val('fDate')||today(),envelopeId:val('fEnvelope')})}
+if(modalType==='envelope'){let name=val('fName').trim();if(!name)return alert('Add a name.');if(obj){obj.name=name;obj.budget=amount}else data.envelopes.push({id:id(),name,budget:amount})}
+if(modalType==='wish'){let name=val('fName').trim();if(!name)return alert('Add an item name.');data.wishes.push({id:id(),name,price:amount,priority:val('fPriority'),category:val('fCategory'),status:'waiting'})}
+if(modalType==='goal'){let name=val('fName').trim();if(!name||amount<=0)return alert('Add a goal and target amount.');data.goals.push({id:id(),name,target:amount,saved:0})}
+closeModal();save()}
+function today(){return new Date().toISOString().slice(0,10)}
+function editEnvelope(i){let e=data.envelopes.find(x=>x.id===i);openModal('envelope',e)}
+function deleteEnvelope(i){if(data.transactions.some(x=>x.envelopeId===i))return alert('This envelope has spending records. Keep it so your history remains accurate.');if(confirm('Delete this envelope?')){data.envelopes=data.envelopes.filter(x=>x.id!==i);save()}}
+function editWish(i){let w=data.wishes.find(x=>x.id===i);let p=prompt('Estimated price (€)',w.price);if(p===null)return;w.price=Number(p)||0;let pr=prompt('Priority: High, Medium or Low',w.priority);if(pr)w.priority=pr;save()}
+function deleteWish(i){if(confirm('Remove this item from your shopping list?')){data.wishes=data.wishes.filter(x=>x.id!==i);save()}}
+function buyWish(i){let w=data.wishes.find(x=>x.id===i);if(!w)return;let envs=data.envelopes.map((e,n)=>`${n+1}. ${e.name} (${euro(balance(e))} left)`).join('\n');if(!envs)return alert('Create an envelope before recording a purchase.');let pick=prompt('Which envelope should pay for this?\n'+envs,'1');let e=data.envelopes[Number(pick)-1];if(!e)return;let price=Number(prompt('Actual amount paid (€)',w.price));if(!(price>0))return;data.transactions.push({id:id(),type:'expense',amount:price,note:w.name,date:today(),envelopeId:e.id});w.status='bought';save()}
+function contribute(i){let g=data.goals.find(x=>x.id===i);let a=Number(prompt('How much are you adding to this goal? (€)'));if(a>0){g.saved+=a;save()}}
+function saveExpectedIncome(){data.expectedIncome=Number(document.getElementById('expectedIncome').value)||0;save();alert('Monthly expected income saved. Add actual income when it arrives.')}
+function addSuggested(){suggested.forEach(n=>{if(!data.envelopes.some(e=>e.name.toLowerCase()===n.toLowerCase()))data.envelopes.push({id:id(),name:n,budget:0})});save()}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-money-control-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(ev){let f=ev.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.envelopes||!d.transactions)throw 0;if(confirm('Replace current app data with this backup?')){data=d;save();alert('Backup restored.')}}catch(e){alert('That backup file could not be read.')}};r.readAsText(f)}
+function resetData(){if(confirm('This permanently clears all money entries, envelopes, shopping items and goals on this device. Export a backup first if needed.')){data=blank();save()}}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-document.getElementById('incomeForm').onsubmit=e=>{
-e.preventDefault();let amount=Number(incomeAmount.value);
-if(amount<=0)return;
-data.income.push({amount,source:incomeSource.value,date:new Date().toISOString().slice(0,10)});
-e.target.reset();save();
-};
-document.getElementById('envelopeForm').onsubmit=e=>{
-e.preventDefault();let name=envName.value.trim(),planned=Number(envAmount.value);
-if(data.envelopes.some(x=>x.name.toLowerCase()===name.toLowerCase()))return alert('This category already exists.');
-data.envelopes.push({name,planned});e.target.reset();save();
-};
-document.getElementById('expenseDate').value=new Date().toISOString().slice(0,10);
-document.getElementById('expenseForm').onsubmit=e=>{
-e.preventDefault();let amount=Number(expenseAmount.value),category=expenseCategory.value;
-if(amount<=0||!category)return alert('Please create or select a category.');
-if(amount>safe())return alert('This expense is higher than your safe-to-spend amount. Check your budget first.');
-data.expenses.push({name:expenseName.value,amount,category,date:expenseDate.value});
-e.target.reset();expenseDate.value=new Date().toISOString().slice(0,10);save();
-};
-document.getElementById('wishForm').onsubmit=e=>{
-e.preventDefault();data.wishes.push({name:wishName.value,price:Number(wishPrice.value),priority:wishPriority.value,date:wishDate.value,bought:false});e.target.reset();save();
-};
-document.getElementById('goalForm').onsubmit=e=>{
-e.preventDefault();data.goals.push({name:goalName.value,target:Number(goalTarget.value),saved:0});e.target.reset();save();
-};
-function addSaving(e,i){e.preventDefault();let amount=Number(e.target.amount.value);if(amount<=0)return;data.goals[i].saved+=amount;save()}
-function deleteEnvelope(i){if(confirm('Delete this envelope?')){data.envelopes.splice(i,1);save()}}
-function deleteWish(i){if(confirm('Delete this wishlist item?')){data.wishes.splice(i,1);save()}}
-function buyWish(i){if(data.wishes[i].bought)return; if(!confirm('Mark this item as bought? Remember to record the expense separately in Expenses.'))return;data.wishes[i].bought=true;save()}
-function deleteGoal(i){if(confirm('Delete this savings goal?')){data.goals.splice(i,1);save()}}
-function exportData(){
-let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
-let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-money-control-backup.json';a.click();URL.revokeObjectURL(a.href);
-}
-function importData(){
-let f=document.getElementById('importFile').files[0];if(!f)return alert('Choose a backup file first.');
-let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.income||!d.expenses||!d.envelopes)throw Error();data=d;save();alert('Backup restored!')}catch(e){alert('This backup file is not valid.')}};r.readAsText(f);
-}
-function resetData(){if(confirm('Are you sure? This deletes all your budget data on this device. Download a backup first if needed.')){data=defaults();save()}}
 render();
 </script>
-</body>
-</html>
-
+</body></html>
