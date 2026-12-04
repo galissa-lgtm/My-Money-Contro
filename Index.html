@@ -1,1 +1,267 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Money Control</title>
+<style>
+:root{--bg:#f6f3eb;--card:#fffdf8;--green:#718675;--dark:#34483b;--beige:#e9e2d4;--text:#343b35;--red:#b76558}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{background:var(--dark);color:white;padding:24px 18px;border-radius:0 0 24px 24px}
+header h1{margin:0;font-size:25px}
+header p{margin:7px 0 0;color:#e0e8df;font-size:13px}
+main{max-width:850px;margin:auto;padding:16px}
+.card{background:var(--card);padding:17px;border-radius:17px;margin-bottom:14px;box-shadow:0 3px 12px #34483b0d}
+h2{font-size:17px;margin:0 0 14px;color:var(--dark)}
+h3{font-size:14px;margin:12px 0 7px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#edf0e9;padding:14px;border-radius:13px}
+.stat small{display:block;color:#637365;font-size:12px}
+.stat strong{display:block;font-size:21px;margin-top:7px;color:var(--dark)}
+input,select,button{font:inherit}
+input,select{width:100%;padding:12px;border:1px solid #deded3;border-radius:10px;background:white;margin:5px 0 10px;color:var(--text)}
+button{border:0;border-radius:10px;padding:12px 15px;background:var(--green);color:white;font-weight:600;cursor:pointer}
+button.secondary{background:var(--beige);color:var(--dark)}
+button.danger{background:#f4e5e1;color:#994b40}
+button.small{padding:7px 10px;font-size:12px}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.row>*{min-width:0}
+form button{width:100%}
+.tabs{display:flex;gap:7px;overflow-x:auto;padding:4px 0 13px}
+.tabs button{white-space:nowrap;padding:10px 13px}
+.tabs button.active{background:var(--dark)}
+.section{display:none}
+.section.active{display:block}
+.item{padding:12px 0;border-bottom:1px solid #eee9df}
+.item:last-child{border:0}
+.muted{font-size:12px;color:#7b817a}
+.amount{font-weight:bold;color:var(--dark)}
+.negative{color:var(--red)}
+.progress{height:8px;background:#e9e7df;border-radius:9px;overflow:hidden;margin:8px 0}
+.progress span{display:block;height:100%;background:var(--green)}
+.pill{font-size:11px;background:#edf0e9;padding:5px 8px;border-radius:20px}
+.empty{text-align:center;color:#85877f;padding:18px;font-size:13px}
+footer{text-align:center;color:#85877f;font-size:11px;padding:20px}
+@media(max-width:420px){.stat strong{font-size:18px}.grid{gap:8px}}
+</style>
+</head>
+<body>
+<header>
+<h1>My Money Control 🌿</h1>
+<p>Give every euro a purpose.</p>
+</header>
+<main>
+<div class="tabs">
+<button class="active" onclick="show('home',this)">Home</button>
+<button onclick="show('budget',this)">Budget</button>
+<button onclick="show('transactions',this)">Expenses</button>
+<button onclick="show('wishlist',this)">Wishlist</button>
+<button onclick="show('savings',this)">Savings</button>
+<button onclick="show('settings',this)">Settings</button>
+</div>
+
+<section id="home" class="section active">
+<div class="card">
+<h2>Monthly overview</h2>
+<div class="grid">
+<div class="stat"><small>Money received</small><strong id="incomeTotal">€0.00</strong></div>
+<div class="stat"><small>Money spent</small><strong id="spentTotal">€0.00</strong></div>
+<div class="stat"><small>Budget remaining</small><strong id="remaining">€0.00</strong></div>
+<div class="stat"><small>Safe to spend</small><strong id="safe">€0.00</strong></div>
+</div>
+<p class="muted">Safe to spend = money received minus expenses and money reserved in your envelopes.</p>
+</div>
+<div class="card">
+<h2>Add money received</h2>
+<form id="incomeForm">
+<label class="muted">Amount (€)</label>
+<input id="incomeAmount" type="number" min="0.01" step="0.01" placeholder="e.g. 2500" required>
+<label class="muted">Source</label>
+<input id="incomeSource" placeholder="Salary, benefits, other..." required>
+<button>Add income</button>
+</form>
+</div>
+<div class="card">
+<h2>Your budget envelopes</h2>
+<div id="homeEnvelopes"></div>
+</div>
+<div class="card">
+<h2>Recent activity</h2>
+<div id="recent"></div>
+</div>
+</section>
+
+<section id="budget" class="section">
+<div class="card">
+<h2>Create a budget envelope</h2>
+<form id="envelopeForm">
+<input id="envName" placeholder="Category e.g. Groceries" required>
+<input id="envAmount" type="number" min="0" step="0.01" placeholder="Monthly planned amount (€)" required>
+<button>Create envelope</button>
+</form>
+</div>
+<div class="card"><h2>Manage envelopes</h2><div id="envelopes"></div></div>
+</section>
+
+<section id="transactions" class="section">
+<div class="card">
+<h2>Record an expense</h2>
+<form id="expenseForm">
+<label class="muted">What did you buy?</label>
+<input id="expenseName" placeholder="e.g. Supermarket shopping" required>
+<label class="muted">Amount (€)</label>
+<input id="expenseAmount" type="number" min="0.01" step="0.01" placeholder="Amount" required>
+<label class="muted">Category</label>
+<select id="expenseCategory" required></select>
+<label class="muted">Date</label>
+<input id="expenseDate" type="date" required>
+<button>Save expense</button>
+</form>
+</div>
+<div class="card"><h2>Transaction history</h2><div id="history"></div></div>
+</section>
+
+<section id="wishlist" class="section">
+<div class="card">
+<h2>Shopping wishlist 🛍️</h2>
+<p class="muted">Adding an item here does NOT spend your money. Plan first, buy when ready.</p>
+<form id="wishForm">
+<input id="wishName" placeholder="What do you need?" required>
+<input id="wishPrice" type="number" min="0" step="0.01" placeholder="Estimated price (€)" required>
+<select id="wishPriority"><option>High priority</option><option>Medium priority</option><option>Low priority</option></select>
+<input id="wishDate" type="date">
+<button>Add to wishlist</button>
+</form>
+</div>
+<div class="card"><h2>Things to buy</h2><div id="wishes"></div></div>
+</section>
+
+<section id="savings" class="section">
+<div class="card">
+<h2>Create a savings goal</h2>
+<form id="goalForm">
+<input id="goalName" placeholder="e.g. New laptop" required>
+<input id="goalTarget" type="number" min="0.01" step="0.01" placeholder="Target amount (€)" required>
+<button>Create goal</button>
+</form>
+</div>
+<div class="card"><h2>Your savings goals</h2><div id="goals"></div></div>
+</section>
+
+<section id="settings" class="section">
+<div class="card">
+<h2>Settings & backup</h2>
+<p class="muted">Your information is saved in this browser on this device.</p>
+<button class="secondary" onclick="exportData()">Download backup</button>
+<br><br>
+<label class="muted">Restore a backup</label>
+<input type="file" id="importFile" accept=".json">
+<button class="secondary" onclick="importData()">Restore backup</button>
+<br><br>
+<button class="danger" onclick="resetData()">Reset all app data</button>
+</div>
+</section>
+<footer>My Money Control · Your money, your plan 🌿</footer>
+</main>
+
+<script>
+const KEY='myMoneyControl_v1';
+const defaults=()=>({
+income:[],expenses:[],
+envelopes:[
+{name:'Rent',planned:0},
+{name:'Bills',planned:0},
+{name:'Groceries',planned:600},
+{name:'Cleaning',planned:100},
+{name:'Breakfast & snacks',planned:100},
+{name:"Children's needs",planned:0},
+{name:'Transport',planned:0},
+{name:'Personal spending',planned:0},
+{name:'Emergency buffer',planned:0}
+],
+wishes:[],goals:[]
+});
+let data;
+try{data=JSON.parse(localStorage.getItem(KEY))||defaults()}catch(e){data=defaults()}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function euro(n){return new Intl.NumberFormat('en-BE',{style:'currency',currency:'EUR'}).format(Number(n)||0)}
+function total(arr){return arr.reduce((s,x)=>s+Number(x.amount||0),0)}
+function spentFor(name){return total(data.expenses.filter(x=>x.category===name))}
+function allocated(){return data.envelopes.reduce((s,x)=>s+Number(x.planned||0),0)}
+function income(){return total(data.income)}
+function spent(){return total(data.expenses)}
+function safe(){return income()-spent()-Math.max(0,allocated()-spent())}
+function show(id,btn){
+document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));
+btn.classList.add('active');
+}
+function render(){
+document.getElementById('incomeTotal').textContent=euro(income());
+document.getElementById('spentTotal').textContent=euro(spent());
+document.getElementById('remaining').textContent=euro(income()-spent());
+document.getElementById('safe').textContent=euro(safe());
+const envHTML=data.envelopes.map((e,i)=>{
+let used=spentFor(e.name),left=Number(e.planned)-used;
+let pct=e.planned>0?Math.min(100,used/e.planned*100):0;
+return `<div class="item"><div class="row"><strong>${esc(e.name)}</strong><span class="amount">${euro(left)} left</span></div><div class="progress"><span style="width:${pct}%"></span></div><div class="row muted"><span>Spent ${euro(used)}</span><span>Plan ${euro(e.planned)}</span></div><div class="row" style="margin-top:7px"><span></span><button class="danger small" onclick="deleteEnvelope(${i})">Delete</button></div></div>`
+}).join('')||'<div class="empty">No envelopes yet.</div>';
+document.getElementById('envelopes').innerHTML=envHTML;
+document.getElementById('homeEnvelopes').innerHTML=envHTML;
+let opts=data.envelopes.map(e=>`<option value="${esc(e.name)}">${esc(e.name)}</option>`).join('');
+document.getElementById('expenseCategory').innerHTML=opts||'<option value="">Create an envelope first</option>';
+let all=[...data.income.map(x=>({...x,type:'Income'})),...data.expenses.map(x=>({...x,type:'Expense'}))].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+let hist=all.map(x=>`<div class="item row"><div><strong>${esc(x.name||x.source)}</strong><div class="muted">${esc(x.date||'')} · ${x.type}${x.category?' · '+esc(x.category):''}</div></div><strong class="${x.type==='Expense'?'negative':''}">${x.type==='Expense'?'-':'+'}${euro(x.amount)}</strong></div>`).join('')||'<div class="empty">No transactions yet.</div>';
+document.getElementById('history').innerHTML=hist;
+document.getElementById('recent').innerHTML=all.slice(0,4).map(x=>`<div class="item row"><span>${esc(x.name||x.source)} <span class="muted">${x.type}</span></span><strong>${x.type==='Expense'?'-':'+'}${euro(x.amount)}</strong></div>`).join('')||'<div class="empty">Your activity will appear here.</div>';
+document.getElementById('wishes').innerHTML=data.wishes.map((w,i)=>`<div class="item"><div class="row"><strong>${esc(w.name)}</strong><strong>${euro(w.price)}</strong></div><div class="muted">${esc(w.priority)} · ${esc(w.date||'No date')} · ${w.bought?'Bought':'Waiting'}</div><div class="row" style="margin-top:8px"><button class="small secondary" onclick="buyWish(${i})">${w.bought?'Bought ✓':'Mark as bought'}</button><button class="small danger" onclick="deleteWish(${i})">Delete</button></div></div>`).join('')||'<div class="empty">Your wishlist is empty.</div>';
+document.getElementById('goals').innerHTML=data.goals.map((g,i)=>`<div class="item"><div class="row"><strong>${esc(g.name)}</strong><strong>${euro(g.saved)} / ${euro(g.target)}</strong></div><div class="progress"><span style="width:${Math.min(100,g.saved/g.target*100)}%"></span></div><form onsubmit="addSaving(event,${i})"><input type="number" min="0.01" step="0.01" name="amount" placeholder="Add savings (€)" required><button class="small">Add savings</button></form><button class="small danger" onclick="deleteGoal(${i})">Delete goal</button></div>`).join('')||'<div class="empty">No savings goals yet.</div>';
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById('incomeForm').onsubmit=e=>{
+e.preventDefault();let amount=Number(incomeAmount.value);
+if(amount<=0)return;
+data.income.push({amount,source:incomeSource.value,date:new Date().toISOString().slice(0,10)});
+e.target.reset();save();
+};
+document.getElementById('envelopeForm').onsubmit=e=>{
+e.preventDefault();let name=envName.value.trim(),planned=Number(envAmount.value);
+if(data.envelopes.some(x=>x.name.toLowerCase()===name.toLowerCase()))return alert('This category already exists.');
+data.envelopes.push({name,planned});e.target.reset();save();
+};
+document.getElementById('expenseDate').value=new Date().toISOString().slice(0,10);
+document.getElementById('expenseForm').onsubmit=e=>{
+e.preventDefault();let amount=Number(expenseAmount.value),category=expenseCategory.value;
+if(amount<=0||!category)return alert('Please create or select a category.');
+if(amount>safe())return alert('This expense is higher than your safe-to-spend amount. Check your budget first.');
+data.expenses.push({name:expenseName.value,amount,category,date:expenseDate.value});
+e.target.reset();expenseDate.value=new Date().toISOString().slice(0,10);save();
+};
+document.getElementById('wishForm').onsubmit=e=>{
+e.preventDefault();data.wishes.push({name:wishName.value,price:Number(wishPrice.value),priority:wishPriority.value,date:wishDate.value,bought:false});e.target.reset();save();
+};
+document.getElementById('goalForm').onsubmit=e=>{
+e.preventDefault();data.goals.push({name:goalName.value,target:Number(goalTarget.value),saved:0});e.target.reset();save();
+};
+function addSaving(e,i){e.preventDefault();let amount=Number(e.target.amount.value);if(amount<=0)return;data.goals[i].saved+=amount;save()}
+function deleteEnvelope(i){if(confirm('Delete this envelope?')){data.envelopes.splice(i,1);save()}}
+function deleteWish(i){if(confirm('Delete this wishlist item?')){data.wishes.splice(i,1);save()}}
+function buyWish(i){if(data.wishes[i].bought)return; if(!confirm('Mark this item as bought? Remember to record the expense separately in Expenses.'))return;data.wishes[i].bought=true;save()}
+function deleteGoal(i){if(confirm('Delete this savings goal?')){data.goals.splice(i,1);save()}}
+function exportData(){
+let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-money-control-backup.json';a.click();URL.revokeObjectURL(a.href);
+}
+function importData(){
+let f=document.getElementById('importFile').files[0];if(!f)return alert('Choose a backup file first.');
+let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.income||!d.expenses||!d.envelopes)throw Error();data=d;save();alert('Backup restored!')}catch(e){alert('This backup file is not valid.')}};r.readAsText(f);
+}
+function resetData(){if(confirm('Are you sure? This deletes all your budget data on this device. Download a backup first if needed.')){data=defaults();save()}}
+render();
+</script>
+</body>
+</html>
+
